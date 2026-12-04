@@ -24,7 +24,7 @@ window.SITE = {
   aboutUrl: "https://www.linkedin.com/in/ethan-kessinger",
 
   // Seconds before the question switches to the next look.
-  secondsPerLook: 15,
+  secondsPerLook: 8,
 
   
   // Paragraphs shown under "Why it matters". Add them and the switch appears.
