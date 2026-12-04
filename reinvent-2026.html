@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Three Takeaways from re:Invent 2026 — Ethan Kessinger</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Three ideas from AWS re:Invent 2026: what our users experience, how we enable our teams, and the night shift.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.ethankessinger.com/reinvent-2026.html">
+<meta property="og:title" content="Three Takeaways from re:Invent 2026">
+<meta property="og:description" content="What our users experience, how we enable our teams, and the night shift.">
+<meta property="og:image" content="https://www.ethankessinger.com/reinvent-2026-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F4F0E6">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap">
+<link rel="stylesheet" href="/styles.css">
+<style>
+  .post { width: 100%; max-width: 680px; margin: clamp(40px, 9vh, 88px) auto 72px; }
+  .post-kicker { margin: 0 0 20px; font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: #5E5A50; }
+  .post h1 { margin: 0 0 48px; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: clamp(48px, 7vw, 84px); line-height: .95; letter-spacing: -0.02em; }
+  .post h2 { margin: 56px 0 20px; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: clamp(30px, 3.4vw, 40px); line-height: 1.1; }
+  .post p, .post li { font-family: 'IBM Plex Sans', sans-serif; font-size: 18px; line-height: 1.7; color: #2A2821; }
+  .post p { margin: 0 0 20px; }
+  .post ol, .post ul { margin: 0 0 24px; padding-left: 1.4em; }
+  .post li { margin-bottom: 10px; }
+  .post strong { font-weight: 500; color: #16150F; }
+  .post a { text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  .post figure { margin: 32px 0; }
+  .post figure img { display: block; width: 100%; height: auto; border-radius: 4px; }
+  @media (min-width: 1000px) { .post figure { margin-left: -120px; margin-right: -120px; } }
+  .post hr { margin: 56px 0 32px; border: 0; border-top: 1px solid #CFC8B8; }
+  .post .closer { font-family: 'Instrument Serif', Georgia, serif; font-size: clamp(24px, 2.4vw, 30px); line-height: 1.35; color: #16150F; }
+  @media (max-width: 700px) { .post p, .post li { font-size: 17px; } }
+</style>
+</head>
+<body class="page-about">
+<div class="about-wrap">
+  <header class="about-head"><a href="/">← The question</a><span>Ethan Kessinger</span></header>
+
+  <article class="post">
+    <p class="post-kicker">December 2026</p>
+    <h1>Three Takeaways from re:Invent 2026</h1>
+
+    <p>This year’s re:Invent felt very different from last year’s, and not only because the industry moved. I did too.</p>
+    <p>Last year I was less technical and spent most of my time in business sessions. This year, thanks to the coding tools and Ventures’ push for all of us to learn the tech, I was in technical sessions and hands-on workshops, on a laptop, building. Our teams made the same shift over the past year.</p>
+    <p>Three ideas stuck with me, at three levels: what our users experience, how we enable our teams, and the new way of working those two make possible.</p>
+
+    <h2>1. Our users: build the Waymo first</h2>
+    <p>I love riding in self-driving cars. I’m writing this from the back of a Zoox. Waymo and Zoox share the same goal, getting you somewhere with no one driving, but they’re fundamentally different products, and they feel completely different to ride in.</p>
+    <figure>
+      <img src="/waymo-vs-zoox.jpg" width="1600" height="1075" alt="Inside a Waymo, with its steering wheel and dashboard, next to inside a Zoox, with facing bench seats and no steering wheel">
+    </figure>
+    <p>Waymo took a car built for human drivers, steering wheel and all, and added self-driving on top. Zoox started over: no steering wheel, four seats facing each other, much more room. Zoox is more comfortable. But my first Waymo ride felt magical in a way my Zoox rides don’t.</p>
+    <p>The difference is what you get to see. In a Waymo, the steering wheel turns on its own, which is genuinely startling. The screen shows the car picking out pedestrians and cyclists, so the intelligence is visible. A Zoox feels like a train. Pleasant, but nothing surprises you.</p>
+    <p>One of the most magical things I saw at re:Invent gave me that first-Waymo feeling. And it’s technology that already exists, something our teams could adopt now.</p>
+    <p>The Amazon Connect demo was a Waymo. Someone filled out a mortgage application by talking and typing at the same time. They asked how the application was going. They said their Social Security number out loud and watched it land in the right field. Then they typed a few fields themselves and went back to voice. No hunting through dropdowns, no separate chat window. AWS calls the underlying capability <a href="https://aws.amazon.com/blogs/contact-center/modalities-and-live-sync-give-agents-the-screen-in-amazon-connect-customer/" rel="noopener">Live Sync</a>: the agent fills fields, picks options and navigates on your existing page, and the person still presses the final button.</p>
+    <p>The skeptical read is that this is an agent bolted onto a form designed before agents existed. Faster to ship, sure, but a compromise next to rethinking the whole experience. I don’t buy it. Faster isn’t worse.</p>
+    <p>The form is the steering wheel. People already know what it is, so watching it fill itself in is the surprise. For people who are wary of AI, that familiar surface is the on-ramp: they get the aha moment without learning a new way to work.</p>
+    <p>The lesson is to meet users where they are, and we now have new tools for finding the right path for them. Our users live in screens they already know. Live Sync puts an agent inside those screens, and on the right products that’s massive. It’s a design option we wouldn’t have considered a year ago, and it ships far faster than a full redesign.</p>
+    <p>Some products will need a Zoox. Many just need the steering wheel to turn on its own.</p>
+
+    <h2>2. Our teams: pause before we build more plumbing</h2>
+    <p>What got us here may not get us there.</p>
+    <p>Last year I came to re:Invent worried that we were far behind as a company. I left knowing there was a lot to be excited about, but that nobody had really figured it out yet. There were no tools off the shelf, and none of us had the skills. So our teams figured out the plumbing themselves (harnesses, gateways, context layers) while ambitiously building our products at the same time.</p>
+    <p>This year, I saw a lot of sessions from companies that have gotten past using AI as a faster coder, and two stood out. AWS’s security team showed long-running agents shipping code end to end, with automated reviews and pen testing built in. Bridgewater showed how to equip whole teams to work that way.</p>
+    <p>We’re in a much better place now. We know what works and what doesn’t, and we can be thoughtful about what comes next. Meanwhile, teams at AWS and other companies have spent the year on this full time. This week alone, AWS announced a model gateway, <a href="https://theneuron.ai/news/aws-wants-ai-agents-to-have-rules-they-cant-talk-their-way-around/" rel="noopener">a shared context layer for agents</a> and a faster analytics engine for agents to query.</p>
+    <p>So it’s time to pause and look at everything that’s out there. For some of our plumbing, the right answer may be an off-the-shelf tool; for some, a hybrid. The skills we built are what let us make that call well, and sunk cost shouldn’t make it for us.</p>
+    <p>And don’t let the fear that something won’t get approved stop us from finding out whether it’s the best option. If a tool would really push our teams forward, that’s a fight worth having. Ruling things out in advance is what hurts us long term.</p>
+    <p>Our teams have sped up a lot with single-player AI. The next step is long-running agents and a true agent development lifecycle (ADLC), and that deserves the best foundation we can get.</p>
+
+    <h2>3. How we work: the night shift</h2>
+    <p>Our biggest constraint right now isn’t speed. It’s ambition: we size our ideas to what we can babysit, because we don’t have agents that run for hours without a human in the loop.</p>
+    <p>Single-player AI has already changed what one person can do. Even as a product leader, I build small features while I’m in meetings. Our engineers take on much broader features than they could a year ago. But every session still needs someone nearby to approve, redirect and unblock. The constant switching is exhausting, and it keeps the scope small.</p>
+    <p>What we’ve never been able to do is run the whole loop overnight: hours of work and several iterations, with no one watching. AWS CEO Matt Garman <a href="https://www.constellationr.com/insights/news/aws-ai-agent-optimization-will-move-cost-task-over-tokens" rel="noopener">made the same point</a> in his keynote: customers are now giving agents larger jobs that run much longer.</p>
+    <p>Here’s a real one. I’m building a lightweight tool to help people be better managers and more consistent coaches. One feature I know I need, but want to iterate on, is a weekly manager check-in that spots patterns and sets priorities. On the night shift, it would go like this:</p>
+    <ol>
+      <li><strong>Evening:</strong> I hand off the idea: a guided 5–10 minute check-in at the end of the week.</li>
+      <li><strong>Overnight:</strong> the agent researches coaching approaches, plans the conversation, builds a working prototype, writes evals, and runs a few mock conversations to see how it actually holds up.</li>
+      <li><strong>Morning:</strong> I try it, see where it drags or misses, and send it back for another round.</li>
+      <li><strong>After a few nights:</strong> once the experience feels right, I take it into user interviews.</li>
+    </ol>
+    <p>Today we usually describe an idea, build it, then find out what’s wrong. This way, users react to something that already works, not to a description.</p>
+    <p>Running this safely takes two things:</p>
+    <ul>
+      <li><strong>Sandboxes</strong>, so the agent can’t touch anything that matters while it works.</li>
+      <li><strong>Durable execution</strong>, so a long task survives failures and resumes instead of dying at 2 a.m.</li>
+    </ul>
+    <p>Both are plumbing, so like the rest of it, they’re worth evaluating before we build our own.</p>
+
+    <hr>
+    <p class="closer">Meet users where they are. Give our teams the best tools, wherever they come from. Then let the work run overnight. That’s how we start thinking bigger.</p>
+  </article>
+
+  <footer class="about-foot"><span>Ethan Kessinger</span><a href="/">ethankessinger.com</a></footer>
+</div>
+</body>
+</html>
